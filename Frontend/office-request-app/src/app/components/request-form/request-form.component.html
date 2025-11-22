@@ -1,0 +1,80 @@
+<div class="form-container">
+  <div class="form-card">
+    <h2>Create New Request</h2>
+    <p class="subtitle">Submit a request for office supplies</p>
+
+    <form [formGroup]="requestForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="title">Title *</label>
+        <input
+          type="text"
+          id="title"
+          formControlName="title"
+          class="form-control"
+          placeholder="e.g., New Monitor"
+          [class.invalid]="f['title'].invalid && f['title'].touched"
+        />
+        <div class="error-message" *ngIf="f['title'].invalid && f['title'].touched">
+          <span *ngIf="f['title'].errors?.['required']">Title is required</span>
+          <span *ngIf="f['title'].errors?.['maxlength']">Title must be less than 200 characters</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          class="form-control"
+          rows="4"
+          placeholder="Provide additional details about your request..."
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select
+          id="category"
+          formControlName="category"
+          class="form-control"
+        >
+          <option value="">Select a category</option>
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="quantity">Quantity *</label>
+        <input
+          type="number"
+          id="quantity"
+          formControlName="quantity"
+          class="form-control"
+          min="1"
+          max="1000"
+          [class.invalid]="f['quantity'].invalid && f['quantity'].touched"
+        />
+        <div class="error-message" *ngIf="f['quantity'].invalid && f['quantity'].touched">
+          <span *ngIf="f['quantity'].errors?.['required']">Quantity is required</span>
+          <span *ngIf="f['quantity'].errors?.['min']">Quantity must be at least 1</span>
+          <span *ngIf="f['quantity'].errors?.['max']">Quantity must be less than 1000</span>
+        </div>
+      </div>
+
+      <div class="error-message" *ngIf="error">
+        {{ error }}
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="btn-secondary" (click)="cancel()">
+          Cancel
+        </button>
+        <button type="submit" class="btn-primary" [disabled]="loading || requestForm.invalid">
+          {{ loading ? 'Creating...' : 'Create Request' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

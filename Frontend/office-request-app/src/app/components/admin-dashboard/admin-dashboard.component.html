@@ -1,0 +1,111 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <div class="header-content">
+      <h1>Admin Dashboard</h1>
+      <div class="header-actions">
+        <span class="user-name">Welcome, {{ userName }}</span>
+        <button class="btn-secondary" (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-content">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ requests.length }}</div>
+        <div class="stat-label">Total Requests</div>
+      </div>
+      <div class="stat-card pending">
+        <div class="stat-value">{{ pendingCount }}</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card approved">
+        <div class="stat-value">{{ approvedCount }}</div>
+        <div class="stat-label">Approved</div>
+      </div>
+      <div class="stat-card rejected">
+        <div class="stat-value">{{ rejectedCount }}</div>
+        <div class="stat-label">Rejected</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button
+        class="filter-btn"
+        [class.active]="selectedFilter === 'all'"
+        (click)="filterRequests('all')">
+        All
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="selectedFilter === 'Pending'"
+        (click)="filterRequests('Pending')">
+        Pending
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="selectedFilter === 'Approved'"
+        (click)="filterRequests('Approved')">
+        Approved
+      </button>
+      <button
+        class="filter-btn"
+        [class.active]="selectedFilter === 'Rejected'"
+        (click)="filterRequests('Rejected')">
+        Rejected
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading">Loading requests...</div>
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+
+    <div *ngIf="!loading && filteredRequests.length === 0" class="empty-state">
+      <p>No requests found.</p>
+    </div>
+
+    <div *ngIf="!loading && filteredRequests.length > 0" class="requests-grid">
+      <div class="request-card" *ngFor="let request of filteredRequests">
+        <div class="request-header">
+          <div class="title-section">
+            <h3>{{ request.title }}</h3>
+            <p class="requester">Requested by: {{ request.userFullName }}</p>
+          </div>
+          <span class="status-badge" [ngClass]="getStatusClass(request.status)">
+            {{ request.status }}
+          </span>
+        </div>
+        <div class="request-body">
+          <p class="request-description" *ngIf="request.description">
+            {{ request.description }}
+          </p>
+          <div class="request-meta">
+            <span *ngIf="request.category" class="meta-item">
+              <strong>Category:</strong> {{ request.category }}
+            </span>
+            <span class="meta-item">
+              <strong>Quantity:</strong> {{ request.quantity }}
+            </span>
+            <span class="meta-item">
+              <strong>Requested:</strong> {{ request.requestedAt | date: 'short' }}
+            </span>
+          </div>
+          <div *ngIf="request.reviewComments" class="review-comments">
+            <strong>Review Comments:</strong>
+            <p>{{ request.reviewComments }}</p>
+            <p class="reviewer-info" *ngIf="request.reviewerName">
+              - {{ request.reviewerName }}
+            </p>
+          </div>
+          <div *ngIf="request.status === 'Pending'" class="action-buttons">
+            <button class="btn-approve" (click)="approveRequest(request)">
+              Approve
+            </button>
+            <button class="btn-reject" (click)="rejectRequest(request)">
+              Reject
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

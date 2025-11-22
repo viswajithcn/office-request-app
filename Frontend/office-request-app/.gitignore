@@ -1,0 +1,7 @@
+# Office Request App - Frontend
+
+node_modules/
+dist/
+.angular/
+.vscode/
+*.log

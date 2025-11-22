@@ -1,0 +1,24 @@
+<div class="modal-backdrop" *ngIf="isVisible" (click)="onBackdropClick($event)">
+  <div class="modal-content" [class]="'modal-' + type">
+    <div class="modal-header">
+      <h3>{{ title }}</h3>
+      <button class="close-button" (click)="onClose()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="icon-container">
+        <span class="icon" [class]="'icon-' + type">
+          <ng-container [ngSwitch]="type">
+            <span *ngSwitchCase="'success'">✓</span>
+            <span *ngSwitchCase="'error'">✕</span>
+            <span *ngSwitchCase="'warning'">⚠</span>
+            <span *ngSwitchCase="'info'">ℹ</span>
+          </ng-container>
+        </span>
+      </div>
+      <p>{{ message }}</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ok" (click)="onClose()">OK</button>
+    </div>
+  </div>
+</div>
